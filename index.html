@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Järjestelmän Varjot — Suomen epäkohtia 2024</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --paper2: #ede8dc;
+    --accent: #c8000a;
+    --accent2: #1a3a5c;
+    --muted: #6b6458;
+    --line: rgba(13,13,13,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  /* MASTHEAD */
+  .masthead {
+    border-bottom: 3px solid var(--ink);
+    padding: 0;
+    text-align: center;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead-inner {
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .masthead-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .masthead-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .masthead-title span { color: var(--accent); font-style: italic; }
+
+  .masthead-deck {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(245,240,232,0.7);
+    max-width: 580px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .masthead-meta {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: rgba(245,240,232,0.4);
+    border-top: 1px solid rgba(245,240,232,0.1);
+    padding-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    color: white;
+    padding: 0.5rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* INTRO STATS */
+  .intro-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .stat-block {
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .stat-block:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section + .section { border-top: 1px solid var(--line); }
+
+  .section-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.3;
+  }
+
+  .section-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    max-width: 700px;
+  }
+
+  .section-lead {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 650px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* CASE CARD */
+  .case-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (max-width: 680px) {
+    .case-grid { grid-template-columns: 1fr; }
+    .intro-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  .case-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .case-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .case-card.blue::before { background: var(--accent2); }
+
+  .case-card-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  .case-card.blue .case-card-number { color: #7ab3e0; }
+
+  .case-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .case-card-body {
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 1.25rem;
+  }
+
+  .case-card-fact {
+    background: rgba(200,0,10,0.15);
+    border-left: 2px solid var(--accent);
+    padding: 0.75rem 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #f5a0a5;
+  }
+
+  .case-card.blue .case-card-fact {
+    background: rgba(26,58,92,0.4);
+    border-color: #7ab3e0;
+    color: #a0c8f0;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-bottom: 2rem;
+  }
+
+  .compare-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--ink);
+    color: var(--muted);
+  }
+
+  .compare-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+
+  .compare-table tr:hover td { background: var(--paper2); }
+
+  .tag-bad {
+    display: inline-block;
+    background: #c8000a;
+    color: white;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--line);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .timeline-step {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* PULLQUOTE */
+  .pullquote {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 2rem 0;
+    margin: 3rem 0;
+  }
+
+  .pullquote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic;
+    line-height: 1.45;
+    max-width: 750px;
+  }
+
+  .pullquote cite {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 1rem;
+    font-style: normal;
+  }
+
+  /* CHANNEL LIST */
+  .channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .channel-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 1.25rem;
+    transition: border-color 0.2s;
+  }
+
+  .channel-card:hover { border-color: var(--accent2); }
+
+  .channel-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .channel-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+    color: var(--accent2);
+  }
+
+  .channel-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* BAR CHART */
+  .barchart { margin: 2rem 0; }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 80px;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .bar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    text-align: right;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  .bar-track {
+    background: var(--paper2);
+    height: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    transition: width 1s ease;
+  }
+
+  .bar-fill.blue { background: var(--accent2); }
+
+  .bar-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.5);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .site-footer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--paper);
+    margin-bottom: 1rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    margin: 1.5rem 0;
+  }
+
+  .footer-links a {
+    color: #7ab3e0;
+    text-decoration: none;
+  }
+
+  .footer-links a:hover { text-decoration: underline; }
+
+  .footer-disclaimer {
+    font-size: 0.75rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+    opacity: 0.5;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2rem 0;
+  }
+
+  @media (max-width: 500px) {
+    .bar-row { grid-template-columns: 1fr 2fr 60px; }
+    .bar-label { font-size: 0.62rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="masthead-eyebrow">▶ Kansalaisen käsikirja epäkohdista</div>
+    <h1 class="masthead-title">Järjestelmän<br><span>Varjot</span></h1>
+    <p class="masthead-deck">Dokumentoitu katsaus suomalaiseen yhteiskuntaan pesiytyneisiin rakenteellisiin epäkohtiin — ja oikeuskanavat joilla kansalainen voi toimia.</p>
+    <div class="masthead-meta">
+      <span>Päivitetty 2025</span>
+      <span>4 tapausta</span>
+      <span>10+ virallista oikeuskanavaa</span>
+      <span>Lähteet: Finlex, Kilpailu- ja kuluttajavirasto, FINE</span>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <span class="ticker-inner">
+    ROPO CAPITAL: 10 € perintäkulu päivän viivästyksestä &nbsp;⬥&nbsp; PANKIT: pelastettiin miljardeilla verovaroilla — avun pyytäjälle "ei" &nbsp;⬥&nbsp; VAKUUTUKSET: korvausten hakeminen tehty tarkoituksellisen vaikeaksi &nbsp;⬥&nbsp; THL: viranomaistoiminnan läpinäkyvyyttä vaaditaan &nbsp;⬥&nbsp; KANSALAISELLA ON OIKEUS HAKEA MUUTOSTA &nbsp;⬥&nbsp;
+  </span>
+</div>
+
+<!-- INTRO STATS -->
+<div class="intro-stats">
+  <div class="stat-block">
+    <div class="stat-number">10€</div>
+    <div class="stat-label">perintäkulu<br>1 päivän viivästyksestä</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-number">4Mrd€</div>
+    <div class="stat-label">pankkitukea<br>finanssikriisissä</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-number">43%</div>
+    <div class="stat-label">vakuutuskorvauksista<br>riitautetaan</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-number">4</div>
+    <div class="stat-label">dokumentoitua<br>rakenteellista epäkohtaa</div>
+  </div>
+</div>
+
+<!-- TAPAUS 1: ROPO -->
+<div class="section">
+  <div class="section-tag">Tapaus 01 — Perintätoimistot</div>
+  <h2 class="section-headline">Ropo Capital: kahden sentin korolle kymmenen euron perintäkulu</h2>
+  <p class="section-lead">Suomessa perintätoimistot kuten Ropo Capital voivat lähettää perintäkirjeen ja veloittaa täysimittaiset perintäkulut myöhästymisestä, jonka taloudellinen arvo on käytännössä nolla. Tässä on ihmisyys hävinnyt.</p>
+
+  <div class="case-grid">
+    <div class="case-card">
+      <div class="case-card-number">TAPAUS / ROPO CAPITAL</div>
+      <div class="case-card-title">1 päivä myöhässä — 10 € lisälasku</div>
+      <div class="case-card-body">Alkuperäinen korovelka: 2 senttiä. Perintäkirjeen hinta velalliselle: 10 €. Laki sallii tämän. Moraalinen kompassi on kadonnut järjestelmärakenteisiin.</div>
+      <div class="case-card-fact">⬥ Perintälaki sallii enintään 14 € kulun alle 100 € veloista. Kuluttaja-asiamies on puuttunut, mutta laki ei suojaa riittävästi.</div>
+    </div>
+    <div class="case-card blue">
+      <div class="case-card-number">OIKEUSKANAVA</div>
+      <div class="case-card-title">Näin haastaat perintätoimiston</div>
+      <div class="case-card-body">Perintäkuluja voi kiistää kirjallisesti. Laissa on suhteellisuusperiaate jota voi vedota. Kuluttajariitalautakunta on ilmainen ensimmäinen askel.</div>
+      <div class="case-card-fact">⬥ Kirjallinen vastustus → Kuluttajariitalautakunta → Kuluttaja-asiamies → Käräjäoikeus tarvittaessa</div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p>"Kun perintäkulu on 500× suurempi kuin alkuperäinen velka, on kysyttävä: palveleeko järjestelmä ihmistä vai koneistoa?"</p>
+    <cite>— Rakenteellinen epäkohta, dokumentoitu 2025</cite>
+  </div>
+
+  <div class="barchart">
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:1rem;">Perintäkulujen suhde alkuperäiseen velkaan</div>
+    <div class="bar-row">
+      <div class="bar-label">Alkup. velka (2 snt)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:0.2%"></div></div>
+      <div class="bar-value">2 snt</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Perintäkulu</div>
+      <div class="bar-track"><div class="bar-fill" style="width:71%"></div></div>
+      <div class="bar-value">10 €</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Lakisääteinen maksimi</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+      <div class="bar-value">14 €</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAPAUS 2: PANKIT -->
+<div class="section">
+  <div class="section-tag">Tapaus 02 — Pankkijärjestelmä</div>
+  <h2 class="section-headline">Pankit pelastettiin veroeuroilla — mutta tavallisen ihmisen lainan saa hakea polvillaan</h2>
+  <p class="section-lead">Vuosien 2008–2012 finanssikriisissä suomalaisiakin pankkeja tuettiin julkisin varoin. Nyt kun kansalaisilla menee taloudellisesti huonosti, samat pankit kieltäytyvät joustoista.</p>
+
+  <div class="case-grid">
+    <div class="case-card">
+      <div class="case-card-number">TAPAUS / PANKIT</div>
+      <div class="case-card-title">Tuki menee — velvoitteet unohtuvat</div>
+      <div class="case-card-body">Pankeille annettiin yhteis­kunnallinen turvaverkko kriiseissä. Vastaavaa sosiaalista vastuuta ei voida saada takaisin, kun tavallinen ihminen on pulassa.</div>
+      <div class="case-card-fact">⬥ Finanssivalvonta valvoo mutta ei puutu yksittäistapauksiin — silti valitus FIVAan dokumentoi käytännön virallisesti.</div>
+    </div>
+    <div class="case-card blue">
+      <div class="case-card-number">OIKEUSKANAVA</div>
+      <div class="case-card-title">Näin haastaat pankin</div>
+      <div class="case-card-body">Pankilla on tiedonanto- ja neuvontavelvollisuus. Epäasiallinen kohtelu tai epäselvät ehdot ovat riitautettavissa.</div>
+      <div class="case-card-fact">⬥ Kirjallinen reklamaatio pankille → FINE → Kuluttajariitalautakunta → Finanssivalvonta (systemaattinen epäkohta)</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAPAUS 3: VAKUUTUKSET -->
+<div class="section">
+  <div class="section-tag">Tapaus 03 — Vakuutusala</div>
+  <h2 class="section-headline">Vakuutukset: epäselvät ehdot, satunnainen korvaus, systemaattinen pompottelu</h2>
+  <p class="section-lead">Vakuutuskirjat on kirjoitettu tavalla, joka vaatii juridiikan opintoja ymmärtääkseen mitä on oikeasti vakuutettu. Korvauksen hakeminen on monivaiheinen prosessi joka väsyttää hakijaa tahallisesti.</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Ongelma</th>
+        <th>Miten ilmenee</th>
+        <th>Korjauskeino</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Epäselvä kieli</strong> <span class="tag-bad">ONGELMA</span></td>
+        <td>Ehdoissa käytetään termejä kuten "olennainen syy-yhteys" ilman selitystä. Kuluttaja ei tiedä, onko hänellä oikeus korvaukseen.</td>
+        <td>Vaadi kirjallinen selvennys ennen sopimuksen allekirjoitusta. Kuluttaja-asiamies voi puuttua epäselviin ehtoihin.</td>
+      </tr>
+      <tr>
+        <td><strong>Pompottelu</strong> <span class="tag-bad">ONGELMA</span></td>
+        <td>"Soita tähän numeroon" → "Täytä tämä lomake" → "Odota 30 pv" → "Lisäselvitys tarvitaan" → kiertää alusta.</td>
+        <td>Dokumentoi jokainen yhteydenotto kirjallisesti. Kirjallinen hakuprosessi on juridisesti pätevämpi kuin puhelu.</td>
+      </tr>
+      <tr>
+        <td><strong>Robottimainen tarkkuus</strong> <span class="tag-bad">ONGELMA</span></td>
+        <td>Korvaus hylätään teknisellä perusteella, vaikka vahingon todellisuus on selvä.</td>
+        <td>Vaadi aina kirjallinen hylkäysperustelu. Ilman kirjallista päätöstä et voi valittaa.</td>
+      </tr>
+      <tr>
+        <td><strong>Asiakaspalvelun laatu</strong> <span class="tag-bad">ONGELMA</span></td>
+        <td>Henkilökohtainen palvelu on korvattu chatboteilla ja automaateilla. Ihminen ei saa puhua ihmiselle.</td>
+        <td>Pyydä aina puhua vakuutuspäällikön kanssa. Sinulla on oikeus asioida ihmisen kanssa.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- TAPAUS 4: THL -->
+<div class="section">
+  <div class="section-tag">Tapaus 04 — Viranomaiset</div>
+  <h2 class="section-headline">THL ja viranomaisvalta: kuka valvoo valvojia?</h2>
+  <p class="section-lead">THL tekee linjauksia jotka vaikuttavat kaikkiin suomalaisiin. Päätösten perustelujen on oltava läpinäkyviä, ja kansalaisella on oikeus kyseenalaistaa ne laillisia reittejä pitkin.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-step">Vaihe 1</div>
+      <div class="timeline-title">Selvitä, koskeeko päätös sinua suoraan</div>
+      <div class="timeline-desc">Jos THL:n päätös tai ohjeistus vaikuttaa oikeuksiisi suoraan, sinulla on oikeussuoja. Jos kyse on yleisestä linjasta, tarvitaan laajempi strategia.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-step">Vaihe 2</div>
+      <div class="timeline-title">Eduskunnan oikeusasiamies</div>
+      <div class="timeline-desc">Oikeusasiamies valvoo kaikkien viranomaisten — myös THL:n — toiminnan lainmukaisuutta. Kantelun voi tehdä ilmaiseksi oikeusasiamies.fi -sivuston kautta.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-step">Vaihe 3</div>
+      <div class="timeline-title">Hallinto-oikeus</div>
+      <div class="timeline-desc">Jos THL:n päätös kohdistuu sinuun, voit valittaa hallinto-oikeuteen. Valitusaika on yleensä 30 päivää päätöksestä.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-step">Vaihe 4</div>
+      <div class="timeline-title">Poliittinen vaikuttaminen</div>
+      <div class="timeline-desc">Kirjoita kansanedustajalle, tee kansalaisaloite, tai liity järjestöihin jotka ajavat muutosta. Rakenteellinen muutos vaatii poliittisen tason toimia.</div>
+    </div>
+  </div>
+</div>
+
+<!-- KAIKKI KANAVAT -->
+<div class="section">
+  <div class="section-tag">Yhteenveto — Oikeuskanavat</div>
+  <h2 class="section-headline">Viralliset kanavat kansalaiselle</h2>
+  <p class="section-lead">Kaikki alla olevat tahot ovat ilmaisia tai lähes ilmaisia käyttää. Aloita aina kirjallisella reklamaatiolla suoraan organisaatiolle — se on usein pakollinen ensimmäinen askel.</p>
+
+  <div class="channels">
+    <div class="channel-card">
+      <div class="channel-icon">⚖️</div>
+      <div class="channel-name">FINE</div>
+      <div class="channel-desc">Vakuutus- ja rahoitusneuvonta. Pankit ja vakuutukset. Ilmainen. fine.fi</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🏛️</div>
+      <div class="channel-name">Kuluttajariitalautakunta</div>
+      <div class="channel-desc">Kaikki kuluttajariidat. Ilmainen. Ei tuomioistuinkäsittelyä. kril.fi</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🔍</div>
+      <div class="channel-name">Oikeusasiamies</div>
+      <div class="channel-desc">Viranomaisten lainmukaisuus. THL, kunnat, virastot. Ilmainen kantelu. oikeusasiamies.fi</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">📊</div>
+      <div class="channel-name">Finanssivalvonta</div>
+      <div class="channel-desc">Pankkien ja vakuutusyhtiöiden systemaattinen valvonta. finanssivalvonta.fi</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🛡️</div>
+      <div class="channel-name">Kuluttaja-asiamies</div>
+      <div class="channel-desc">Epärehelliset markkinointikäytännöt, epäselvät sopimusehdot. kkv.fi</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">⚖️</div>
+      <div class="channel-name">Oikeusapu</div>
+      <div class="channel-desc">Lakimiesapu valtion kustantamana. Tulosidonnainen. oikeus.fi/oikeusapu</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">🏦</div>
+      <div class="channel-name">Hallinto-oikeus</div>
+      <div class="channel-desc">Viranomaispäätöksistä valittaminen. THL, kunta, virasto. Maksu ~260€, palautetaan jos voitat.</div>
+    </div>
+    <div class="channel-card">
+      <div class="channel-icon">📝</div>
+      <div class="channel-name">Kuluttajaneuvonta</div>
+      <div class="channel-desc">Puh. 0295 537 590. Ilmainen neuvonta kaikkiin kuluttaja-asioihin.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <h3>Järjestelmän Varjot</h3>
+  <p style="font-size:0.85rem; max-width:500px; margin:0 auto 1.5rem; line-height:1.7;">Tiedolla on voima. Oikeuksiensa tunteva kansalainen on vahvempi kansalainen. Kaikki tieto perustuu julkisiin lähteisiin.</p>
+  <div class="footer-links">
+    <a href="https://www.fine.fi" target="_blank">fine.fi</a>
+    <a href="https://www.kril.fi" target="_blank">kril.fi</a>
+    <a href="https://www.oikeusasiamies.fi" target="_blank">oikeusasiamies.fi</a>
+    <a href="https://www.finanssivalvonta.fi" target="_blank">finanssivalvonta.fi</a>
+    <a href="https://www.kkv.fi" target="_blank">kkv.fi</a>
+    <a href="https://oikeus.fi/oikeusapu" target="_blank">oikeusapu</a>
+  </div>
+  <p class="footer-disclaimer">Tämä sivusto on informatiivinen katsaus. Se ei ole juridinen neuvonta. Yksittäistapauksissa suositellaan ottamaan yhteyttä lakimieheen tai oikeusapuun.</p>
+</footer>
+
+</body>
+</html>
